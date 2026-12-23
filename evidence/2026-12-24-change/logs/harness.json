@@ -1,0 +1,701 @@
+{
+  "cases": [
+    {
+      "actual": [
+        100,
+        101,
+        102,
+        1501,
+        102,
+        115,
+        65536,
+        131072
+      ],
+      "case": "constants_and_types",
+      "expected": [
+        100,
+        101,
+        102,
+        1501,
+        102,
+        115,
+        65536,
+        131072
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "case": "pseudo_tx_set",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        false,
+        true
+      ],
+      "case": "local_submission_rejected_for_pseudo",
+      "expected": [
+        false,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_happy_amendment_and_fee",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "temBAD_SRC_ACCOUNT",
+      "case": "preflight_nonzero_account",
+      "expected": "temBAD_SRC_ACCOUNT",
+      "pass": true
+    },
+    {
+      "actual": [
+        "temBAD_FEE",
+        "temBAD_FEE",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_fee_nonzero_or_nonnative",
+      "expected": [
+        "temBAD_FEE",
+        "temBAD_FEE",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temBAD_SIGNATURE",
+        "temBAD_SIGNATURE",
+        "temBAD_SIGNATURE"
+      ],
+      "case": "preflight_signature_material_rejected",
+      "expected": [
+        "temBAD_SIGNATURE",
+        "temBAD_SIGNATURE",
+        "temBAD_SIGNATURE"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temBAD_SEQUENCE",
+        "temBAD_SEQUENCE"
+      ],
+      "case": "preflight_sequence_and_previous_txn",
+      "expected": [
+        "temBAD_SEQUENCE",
+        "temBAD_SEQUENCE"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temBAD_SRC_ACCOUNT",
+        "temBAD_FEE",
+        "temBAD_SIGNATURE",
+        "temBAD_SEQUENCE"
+      ],
+      "case": "preflight_branch_order",
+      "expected": [
+        "temBAD_SRC_ACCOUNT",
+        "temBAD_FEE",
+        "temBAD_SIGNATURE",
+        "temBAD_SEQUENCE"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_flags_any_when_lending_off",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "temINVALID_FLAG"
+      ],
+      "case": "preflight_change_mask_when_lending_on",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "temINVALID_FLAG"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temINVALID_FLAG",
+        "temINVALID_FLAG"
+      ],
+      "case": "preflight_inner_batch_always_rejected",
+      "expected": [
+        "temINVALID_FLAG",
+        "temINVALID_FLAG"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temDISABLED",
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_feature_gates_unl_and_validator_vote",
+      "expected": [
+        "temDISABLED",
+        "temDISABLED",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "telNETWORK_ID_MAKES_TX_NON_CANONICAL",
+        "tesSUCCESS"
+      ],
+      "case": "preflight_network_id_exemption",
+      "expected": [
+        "tesSUCCESS",
+        "telNETWORK_ID_MAKES_TX_NON_CANONICAL",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temINVALID",
+        "temINVALID",
+        "temINVALID"
+      ],
+      "case": "preclaim_open_ledger_invalid",
+      "expected": [
+        "temINVALID",
+        "temINVALID",
+        "temINVALID"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_non_fee_types_pass_closed",
+      "expected": [
+        "tesSUCCESS",
+        "tesSUCCESS",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "temUNKNOWN",
+      "case": "preclaim_unknown_type",
+      "expected": "temUNKNOWN",
+      "pass": true
+    },
+    {
+      "actual": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_fee_xrpfees_on_missing_new",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED"
+      ],
+      "case": "preclaim_fee_xrpfees_on_old_present",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED",
+        "temMALFORMED"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "case": "preclaim_fee_xrpfees_off_missing_old",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED",
+        "tesSUCCESS"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temDISABLED",
+        "temDISABLED",
+        "temDISABLED"
+      ],
+      "case": "preclaim_fee_xrpfees_off_new_present_disabled",
+      "expected": [
+        "temDISABLED",
+        "temDISABLED",
+        "temDISABLED"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "temMALFORMED",
+        "temMALFORMED"
+      ],
+      "case": "preclaim_fee_missing_before_forbidden",
+      "expected": [
+        "temMALFORMED",
+        "temMALFORMED"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        [
+          "A"
+        ],
+        null,
+        true,
+        true
+      ],
+      "case": "amendment_enable_creates_object_and_appends",
+      "expected": [
+        "tesSUCCESS",
+        [
+          "A"
+        ],
+        null,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        [
+          "X",
+          "A"
+        ],
+        [
+          [
+            "B",
+            222
+          ]
+        ]
+      ],
+      "case": "amendment_enable_removes_own_majority_entry",
+      "expected": [
+        "tesSUCCESS",
+        [
+          "X",
+          "A"
+        ],
+        [
+          [
+            "B",
+            222
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tefALREADY",
+        [
+          "A"
+        ]
+      ],
+      "case": "amendment_duplicate_enable_already",
+      "expected": [
+        "tefALREADY",
+        [
+          "A"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tefALREADY",
+      "case": "amendment_duplicate_before_both_flags",
+      "expected": "tefALREADY",
+      "pass": true
+    },
+    {
+      "actual": "temINVALID_FLAG",
+      "case": "amendment_both_flags_invalid",
+      "expected": "temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        [],
+        [
+          [
+            "B",
+            222
+          ],
+          [
+            "A",
+            999
+          ]
+        ]
+      ],
+      "case": "amendment_got_majority_records_close_time",
+      "expected": [
+        "tesSUCCESS",
+        [],
+        [
+          [
+            "B",
+            222
+          ],
+          [
+            "A",
+            999
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": "tefALREADY",
+      "case": "amendment_got_majority_duplicate_already",
+      "expected": "tefALREADY",
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        [],
+        null
+      ],
+      "case": "amendment_lost_majority_removes_and_absent",
+      "expected": [
+        "tesSUCCESS",
+        [],
+        null
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tefALREADY",
+        "tefALREADY"
+      ],
+      "case": "amendment_lost_majority_not_found_already",
+      "expected": [
+        "tefALREADY",
+        "tefALREADY"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        [
+          [
+            "UNKNOWN",
+            7
+          ]
+        ],
+        true
+      ],
+      "case": "amendment_unknown_got_majority_still_recorded",
+      "expected": [
+        "tesSUCCESS",
+        [
+          [
+            "UNKNOWN",
+            7
+          ]
+        ],
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        [
+          "UNKNOWN"
+        ],
+        true,
+        true
+      ],
+      "case": "amendment_unknown_enable_blocked_but_success",
+      "expected": [
+        "tesSUCCESS",
+        [
+          "UNKNOWN"
+        ],
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        true
+      ],
+      "case": "amendment_trustline_fix_special_case",
+      "expected": [
+        "tesSUCCESS",
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        {
+          "sfBaseFeeDrops": 1,
+          "sfReserveBaseDrops": 2,
+          "sfReserveIncrementDrops": 3
+        },
+        false
+      ],
+      "case": "fee_apply_xrpfees_on_copies_removes_old",
+      "expected": [
+        "tesSUCCESS",
+        {
+          "sfBaseFeeDrops": 1,
+          "sfReserveBaseDrops": 2,
+          "sfReserveIncrementDrops": 3
+        },
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        {
+          "sfBaseFee": 1,
+          "sfBaseFeeDrops": 50,
+          "sfReferenceFeeUnits": 2,
+          "sfReserveBase": 3,
+          "sfReserveBaseDrops": 50,
+          "sfReserveIncrement": 4,
+          "sfReserveIncrementDrops": 50
+        }
+      ],
+      "case": "fee_apply_xrpfees_off_keeps_stale_drops",
+      "expected": [
+        "tesSUCCESS",
+        {
+          "sfBaseFee": 1,
+          "sfBaseFeeDrops": 50,
+          "sfReferenceFeeUnits": 2,
+          "sfReserveBase": 3,
+          "sfReserveBaseDrops": 50,
+          "sfReserveIncrement": 4,
+          "sfReserveIncrementDrops": 50
+        }
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "tesSUCCESS",
+          {
+            "sfBaseFeeDrops": 0,
+            "sfReserveBaseDrops": 0,
+            "sfReserveIncrementDrops": 0
+          }
+        ],
+        [
+          "tesSUCCESS",
+          {
+            "sfBaseFeeDrops": 1000000000000000000,
+            "sfReserveBaseDrops": 1000000000000000000,
+            "sfReserveIncrementDrops": 1000000000000000000
+          }
+        ]
+      ],
+      "case": "fee_apply_no_bounds_zero_and_huge",
+      "expected": [
+        [
+          "tesSUCCESS",
+          {
+            "sfBaseFeeDrops": 0,
+            "sfReserveBaseDrops": 0,
+            "sfReserveIncrementDrops": 0
+          }
+        ],
+        [
+          "tesSUCCESS",
+          {
+            "sfBaseFeeDrops": 1000000000000000000,
+            "sfReserveBaseDrops": 1000000000000000000,
+            "sfReserveIncrementDrops": 1000000000000000000
+          }
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "tesSUCCESS",
+        true
+      ],
+      "case": "fee_apply_creates_object_when_absent",
+      "expected": [
+        "tesSUCCESS",
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        [
+          "T::preclaim"
+        ],
+        [
+          "checkSeqProxy",
+          "checkPriorTxAndLastLedger",
+          "checkSign",
+          "checkFee",
+          "checkPermission",
+          "T::preclaim"
+        ]
+      ],
+      "case": "generic_preclaim_zero_account_skips",
+      "expected": [
+        [
+          "T::preclaim"
+        ],
+        [
+          "checkSeqProxy",
+          "checkPriorTxAndLastLedger",
+          "checkSign",
+          "checkFee",
+          "checkPermission",
+          "T::preclaim"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "applyAmendment",
+        "applyFee",
+        "applyUNLModify",
+        "applyValidatorVote",
+        "tefFAILURE"
+      ],
+      "case": "doapply_dispatch_and_unknown",
+      "expected": [
+        "applyAmendment",
+        "applyFee",
+        "applyUNLModify",
+        "applyValidatorVote",
+        "tefFAILURE"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        -299,
+        -295,
+        -283,
+        -282,
+        -281,
+        -277,
+        -276,
+        -273,
+        -264,
+        -199,
+        -198,
+        0,
+        121
+      ],
+      "case": "exact_result_codes",
+      "expected": [
+        -299,
+        -295,
+        -283,
+        -282,
+        -281,
+        -277,
+        -276,
+        -273,
+        -264,
+        -199,
+        -198,
+        0,
+        121
+      ],
+      "pass": true
+    },
+    {
+      "actual": "9b240cfabc981b7ae5942c952d59086147c5d38f61f6e488b0037239a6485935",
+      "case": "constants_canonical_sha256_full",
+      "expected": "9b240cfabc981b7ae5942c952d59086147c5d38f61f6e488b0037239a6485935",
+      "pass": true
+    }
+  ],
+  "constants_canonical_sha256": "9b240cfabc981b7ae5942c952d59086147c5d38f61f6e488b0037239a6485935",
+  "overall_pass": true,
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55"
+}
